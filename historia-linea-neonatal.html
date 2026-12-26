@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Tu nacimiento quedó grabado</title><style>
+@font-face{font-family:Prata;src:url(node_modules/@fontsource/prata/files/prata-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#3b0d1b;position:relative;overflow:hidden;color:#fbf7f3}
+h1{position:absolute;left:88px;top:266px;font:400 94px/1.24 Prata;letter-spacing:-.5px;white-space:nowrap}
+h1 span{display:inline-block;background:#f0afa6;color:#3b0d1b;border-radius:34px;padding:0 29px 0 30px;height:114px;line-height:122px;margin-left:2px;letter-spacing:.2px;vertical-align:top;margin-top:-3px}
+h1 div{height:121px}h1 div+div{margin-top:13px}
+p{position:absolute;left:90px;top:1296px;width:880px;font:400 43px/1.42 Inter;letter-spacing:-.5px;text-wrap:balance}
+small{position:absolute;left:90px;top:1624px;font:400 28px/1.3 Inter;color:#f0afa6}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <path id="dentin" d="M-204,338 C-214,300 -214,250 -204,205 C-194,160 -168,112 -140,110 C-104,108 -70,168 -8,172 C56,170 96,106 134,106 C164,108 192,158 203,204 C214,250 214,300 204,338 C200,410 224,470 230,545 C236,612 230,672 208,688 C182,700 160,656 142,606 C118,540 72,498 4,496 C-66,498 -116,542 -142,608 C-160,658 -184,700 -210,688 C-232,672 -238,612 -231,545 C-224,470 -200,410 -204,338Z"/>
+ <path id="pulp" d="M-106,300 C-106,262 -116,222 -102,218 C-88,216 -78,254 -44,266 C-18,273 20,273 44,265 C78,254 88,214 102,216 C116,220 104,262 104,300 C104,376 146,462 178,560 C190,598 198,632 199,656 C186,634 176,606 164,578 C130,488 82,400 2,398 C-80,400 -130,490 -164,580 C-176,608 -188,634 -201,656 C-200,632 -190,598 -178,560 C-146,462 -106,376 -106,300Z"/>
+ <clipPath id="cd"><use href="#dentin"/></clipPath>
+</defs>
+<g id="tooth" transform="translate(362 568) scale(.96)">
+ <g id="enamel"/>
+ <use href="#dentin" fill="#f0afa6"/>
+ <g clip-path="url(#cd)" id="tub" stroke="#3b0d1b" stroke-width="1.3" opacity=".17"/>
+ <use href="#pulp" fill="#3b0d1b"/><use href="#pulp" fill="#f0afa6" fill-opacity=".20"/>
+</g>
+<g id="tree" transform="translate(828 905) scale(.95)"/>
+</svg>
+<h1><div>TU <span>NACIMIENTO</span></div><div>QUEDÓ GRABADO</div></h1>
+<p>Los dientes de leche se forman antes de nacer. El parto deja una línea en su esmalte, la línea neonatal. Después crece en capas diarias, como los anillos de un árbol.</p>
+<small>Fuente: Janardhanan et al., 2011 · Behie y Miszkiewicz, 2019</small>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const at=(p,t)=>p.getPointAtLength(p.getTotalLength()*t);
+const CREMA='#fbf7f3',ROSA='#f0afa6',ROJO='#c22f48';
+// curva suave por una lista de puntos (Catmull-Rom)
+const curve=(q,closed)=>{const n=q.length,g=i=>closed?q[(i+n)%n]:q[Math.max(0,Math.min(n-1,i))];let d=`M${q[0].x.toFixed(2)},${q[0].y.toFixed(2)}`;
+ for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=` C${[b.x+(c.x-a.x)/6,b.y+(c.y-a.y)/6,c.x-(e.x-b.x)/6,c.y-(e.y-b.y)/6,c.x,c.y].map(v=>v.toFixed(2)).join(' ')}`}return d+(closed?'Z':'')};
+
+/* ESMALTE. Cuatro tramos (cuello>cúspide>surco>cúspide>cuello) de la unión con la dentina y de la superficie.
+   El esmalte nace en la punta de cada cuerno de dentina, avanza hacia fuera y baja hacia el cuello:
+   cada línea es el frente de crecimiento en un momento t = distancia al cuerno / V + distancia a la dentina. */
+const dej=['M-204,338 C-214,300 -214,250 -204,205 C-194,160 -168,112 -140,110','M-140,110 C-104,108 -72,172 -8,172','M-8,172 C56,172 96,106 134,106','M134,106 C164,108 192,158 203,204 C214,250 214,300 204,338'].map(d=>mk('path',{d}));
+const out=['M-204,338 C-250,318 -286,272 -284,210 C-282,120 -232,2 -150,0','M-150,0 C-92,0 -66,76 -6,76','M-6,76 C58,76 86,-6 146,-4','M146,-4 C230,0 280,120 283,208 C285,272 250,318 204,338'].map(d=>mk('path',{d}));
+const V=3.9,N=90,cols=[];
+dej.forEach((p,j)=>{const L=p.getTotalLength();for(let i=j?1:0;i<=N;i++){const u=i/N,a=at(p,u),b=at(out[j],u),s=(j%2?u:1-u)*L;cols.push({a,b,s,th:Math.hypot(b.x-a.x,b.y-a.y),j})}});
+// distancia al cuerno suavizada en el surco para que las dos cúpulas se unan sin pico
+const half=Math.max(...cols.filter(c=>c.j==1||c.j==2).map(c=>c.s));
+cols.forEach(c=>{if(c.j==1||c.j==2)c.s=half*(1-Math.pow(1-c.s/half,2))*.62});
+cols.forEach(c=>c.s=Math.sqrt(c.s*c.s+900)-30);
+const front=t=>{const runs=[];let r=null;cols.forEach((c,i)=>{const k=(t-c.s/V)/c.th;if(k>=-.14&&k<=1){if(!r)runs.push(r=[]);r.push({x:c.a.x+(c.b.x-c.a.x)*k,y:c.a.y+(c.b.y-c.a.y)*k})}else r=null});return runs.filter(r=>r.length>5)};
+const G=$('#enamel'),PASO=8.8,NEO=5.35,linea=r=>curve(r.filter((_,m)=>m%4==0||m==r.length-1));
+// 4 capas antes de nacer, la línea neonatal y las capas de después
+for(const i of[1,2,3,4,...Array.from({length:12},(_,n)=>6.7+n)])for(const r of front(i*PASO))mk('path',{d:linea(r),stroke:CREMA,'stroke-width':3},G);
+mk('path',{d:out.map((p,i)=>i?p.getAttribute('d').replace(/^M\S+ /,''):p.getAttribute('d')).join(' '),stroke:CREMA,'stroke-width':6},G);
+for(const r of front(NEO*PASO))mk('path',{d:linea(r),stroke:ROJO,'stroke-width':11},G);
+
+// túbulos de la dentina
+const join=(A,B,n)=>{A=mk('path',{d:A});B=mk('path',{d:B});for(let i=1;i<n;i++){const p=at(A,i/n),q=at(B,i/n),dx=q.x-p.x,dy=q.y-p.y;
+ mk('path',{d:`M${p.x},${p.y} C${p.x+dx*.33-dy*.1},${p.y+dy*.33+dx*.1} ${p.x+dx*.66+dy*.1},${p.y+dy*.66-dx*.1} ${q.x},${q.y}`},$('#tub'))}};
+join('M-204,338 C-214,300 -214,250 -204,205 C-194,160 -168,112 -140,110 C-104,108 -70,168 -8,172 C56,170 96,106 134,106 C164,108 192,158 203,204 C214,250 214,300 204,338','M-106,300 C-106,262 -116,222 -102,218 C-88,216 -78,254 -44,266 C-18,273 20,273 44,265 C78,254 88,214 102,216 C116,220 104,262 104,300',96);
+join('M204,338 C200,410 224,470 230,545 C236,612 230,672 208,688','M104,300 C104,376 146,462 178,560 C190,598 198,632 199,656',36);
+join('M-204,338 C-200,410 -224,470 -231,545 C-238,612 -232,672 -210,688','M-106,300 C-106,376 -146,462 -178,560 C-190,598 -200,632 -201,656',36);
+join('M208,688 C182,700 160,656 142,606 C118,540 72,498 4,496 C-66,498 -116,542 -142,608 C-160,658 -184,700 -210,688','M199,656 C186,634 176,606 164,578 C130,488 82,400 2,398 C-80,400 -130,490 -164,580 C-176,608 -188,634 -201,656',80);
+
+/* TRONCO: anillos con grosor irregular, médula descentrada y corteza rosa */
+const T=$('#tree'),R=138,radios=[[8,0],[19,3],[29,3],[42,4.5],[51,2.5],[60,3],[73,4.5],[82,2.5],[90,2.5],[102,4.5],[111,3],[119,2.5],[129,3.5],[138,3]];
+const pt=(r,a,b=0)=>{const k=r/R,w=1+k*(.040*Math.sin(2*a+.6)+.020*Math.sin(3*a+2.1)+.008*Math.sin(5*a+1))+b*(.007*Math.sin(9*a)+.006*Math.sin(14*a+1.3));
+ return{x:r*w*Math.cos(a)-17*(1-k),y:r*w*Math.sin(a)+10*(1-k)}};
+const ring=(r,b)=>curve(Array.from({length:90},(_,i)=>pt(r,i/90*Math.PI*2,b)),true);
+radios.forEach(([r,w])=>mk('path',{d:ring(r),stroke:w?CREMA:'none','stroke-width':w,fill:w?'none':CREMA},T));
+mk('path',{d:ring(154,1),stroke:ROSA,'stroke-width':14},T);
+// grieta de secado
+const g=-.72,c=[pt(170,g-.085),pt(112,g-.035),pt(50,g+.01),pt(112,g+.05),pt(170,g+.085)];
+mk('path',{d:`M${c[0].x},${c[0].y} Q${c[1].x},${c[1].y} ${c[2].x},${c[2].y} Q${c[3].x},${c[3].y} ${c[4].x},${c[4].y}Z`,fill:'#3b0d1b'},T);
+</script></body></html>
