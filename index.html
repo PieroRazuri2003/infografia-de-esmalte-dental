@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:Prata;src:url(node_modules/@fontsource/prata/files/prata-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#3b0d1b;position:relative;overflow:hidden;color:#fbf7f3}
+h1{position:absolute;left:88px;top:266px;font:400 107px/1.24 Prata;letter-spacing:-.5px;white-space:nowrap}
+h1 span{display:inline-block;background:#f0afa6;color:#3b0d1b;border-radius:36px;padding:0 34px 0 36px;height:126px;line-height:137px;margin-left:4px;letter-spacing:1px;vertical-align:top;margin-top:-3px}
+h1 div{height:133px}h1 div+div{margin-top:13px}
+p{position:absolute;left:90px;top:1296px;width:860px;font:400 45px/1.42 Inter;letter-spacing:-.5px;text-wrap:balance}
+small{position:absolute;left:90px;top:1618px;font:400 28px/1.3 Inter;color:#f0afa6}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <radialGradient id="halo"><stop offset="0" stop-color="#c22f48" stop-opacity=".30"/><stop offset=".55" stop-color="#c22f48" stop-opacity=".10"/><stop offset="1" stop-color="#c22f48" stop-opacity="0"/></radialGradient>
+ <linearGradient id="en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset=".35" stop-color="#fbf7f3"/><stop offset=".7" stop-color="#f8e6e0"/><stop offset="1" stop-color="#f3cfc8"/></linearGradient>
+ <linearGradient id="den" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3bcb4"/><stop offset=".5" stop-color="#f0afa6"/><stop offset="1" stop-color="#dd8f8b"/></linearGradient>
+ <linearGradient id="pul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf3a53"/><stop offset=".45" stop-color="#c22f48"/><stop offset="1" stop-color="#98203a"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+ <filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+ <!-- esmalte: contorno externo y unión amelodentinaria -->
+ <path id="outer" d="M-184,302 C-214,262 -240,214 -238,150 C-236,84 -212,8 -146,4 C-96,1 -72,44 -22,62 C-8,67 6,67 20,61 C64,42 88,-4 142,0 C208,5 236,82 238,148 C240,212 214,262 184,302"/>
+ <path id="dej" d="M-184,302 C-196,262 -196,214 -188,170 C-180,126 -160,82 -134,82 C-104,82 -72,128 -24,138 C-8,141 8,141 22,137 C68,124 100,78 130,78 C160,78 180,124 188,168 C196,212 196,262 184,302"/>
+ <path id="enamel" d="M-184,302 C-214,262 -240,214 -238,150 C-236,84 -212,8 -146,4 C-96,1 -72,44 -22,62 C-8,67 6,67 20,61 C64,42 88,-4 142,0 C208,5 236,82 238,148 C240,212 214,262 184,302 C196,262 196,212 188,168 C180,124 160,78 130,78 C100,78 68,124 22,137 C8,141 -8,141 -24,138 C-72,128 -104,82 -134,82 C-160,82 -180,126 -188,170 C-196,214 -196,262 -184,302 Z"/>
+ <path id="dentin" d="M-184,302 C-196,262 -196,214 -188,170 C-180,126 -160,82 -134,82 C-104,82 -72,128 -24,138 C-8,141 8,141 22,137 C68,124 100,78 130,78 C160,78 180,124 188,168 C196,212 196,262 184,302 C178,372 192,452 176,540 C167,592 152,640 128,652 C104,660 92,632 86,592 C76,524 62,440 6,436 C-50,438 -66,524 -80,594 C-88,634 -104,664 -128,656 C-154,646 -166,596 -174,544 C-188,456 -178,374 -184,302 Z"/>
+ <path id="pulp" d="M-98,178 C-86,176 -76,214 -44,224 C-16,232 16,232 42,223 C72,212 80,172 94,173 C110,175 112,222 110,268 C109,304 116,350 126,420 C134,486 138,560 131,634 C129,640 126,640 125,634 C119,560 106,480 84,412 C70,372 40,362 4,362 C-34,362 -64,374 -78,414 C-102,482 -116,562 -125,638 C-126,644 -130,644 -131,638 C-138,562 -134,488 -126,420 C-116,350 -110,306 -112,270 C-114,224 -112,180 -98,178 Z"/>
+ <clipPath id="ce"><use href="#enamel"/></clipPath><clipPath id="cd"><use href="#dentin"/></clipPath><clipPath id="cp"><use href="#pulp"/></clipPath>
+ <path id="st" d="M0,-1 C.07,-.22 .22,-.07 1,0 C.22,.07 .07,.22 0,1 C-.07,.22 -.22,.07 -1,0 C-.22,-.07 -.07,-.22 0,-1Z"/>
+</defs>
+<ellipse cx="320" cy="915" rx="450" ry="370" fill="url(#halo)"/>
+<g id="tooth" transform="translate(320 614) scale(.955)">
+ <use href="#enamel" fill="#fbf7f3" opacity=".35" filter="url(#b18)"/>
+ <use href="#dentin" fill="url(#den)"/>
+ <g clip-path="url(#cd)">
+  <g id="tub" stroke="#c22f48" stroke-width="1.3" opacity=".20" fill="none"/>
+  <use href="#dentin" fill="none" stroke="#c22f48" stroke-opacity=".32" stroke-width="13"/>
+  <use href="#dentin" fill="none" stroke="#fbf7f3" stroke-opacity=".28" stroke-width="16" transform="translate(9 0)" filter="url(#b8)"/>
+ </g>
+ <use href="#pulp" fill="none" stroke="#fbf7f3" stroke-opacity=".35" stroke-width="7"/>
+ <use href="#pulp" fill="url(#pul)"/>
+ <g clip-path="url(#cp)" fill="none" stroke="#f0afa6" stroke-linecap="round" stroke-width="3" opacity=".7">
+  <path d="M-128,640 C-133,540 -112,440 -90,372 C-76,328 -78,262 -97,200"/><path d="M-84,345 C-66,316 -44,296 -36,252" stroke-width="2.4"/><path d="M-56,308 C-34,300 -14,284 -8,258" stroke-width="2"/><path d="M-83,292 C-92,280 -100,272 -102,248" stroke-width="2"/>
+  <path d="M128,636 C133,540 116,440 94,372 C80,328 78,258 93,196"/><path d="M88,345 C70,316 48,296 38,252" stroke-width="2.4"/><path d="M60,308 C40,302 22,288 14,260" stroke-width="2"/><path d="M84.5,290 C92,280 98,270 100,246" stroke-width="2"/>
+ </g>
+ <use href="#enamel" fill="url(#en)"/>
+ <g clip-path="url(#ce)">
+  <g id="facets"/>
+  <g id="rods" stroke="#c22f48" stroke-width=".8" opacity=".10"/>
+  <use href="#dej" fill="none" stroke="#f0afa6" stroke-width="14" stroke-opacity=".6" filter="url(#b3)"/>
+  <use href="#outer" fill="none" stroke="#fbf7f3" stroke-width="22"/>
+  <g fill="none" stroke-linecap="round" stroke="#f0afa6"><path d="M-223,186 C-226,116 -206,42 -158,20" stroke-width="3" stroke-opacity=".55"/><path d="M106,14 C146,2 184,14 206,60" stroke-width="3" stroke-opacity=".55"/><path d="M225,120 C230,170 222,212 206,248" stroke-width="3" stroke-opacity=".45"/></g>
+  <g fill="none" stroke-linecap="round" stroke="#ffffff"><path d="M-206,170 C-207,118 -194,66 -164,42" stroke-width="15"/><path d="M-203,204 L-202,200" stroke-width="13"/><path d="M118,32 C134,24 152,26 166,38" stroke-width="11"/><path d="M181,55 L183,58" stroke-width="10"/></g>
+ </g>
+ <use href="#dej" fill="none" stroke="#c22f48" stroke-opacity=".45" stroke-width="2"/>
+ <use href="#outer" fill="none" stroke="#fbf7f3" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g id="stars" fill="#fbf7f3"></g>
+<!-- guía del esmalte a la cifra -->
+<g id="lead"><path d="M524,796 H600" stroke="#f0afa6" stroke-width="2.5"/><circle cx="524" cy="796" r="8" fill="#c22f48" stroke="#fbf7f3" stroke-width="3"/></g>
+<text id="num" x="612" y="869" font-family="Prata" font-size="176" fill="#f0afa6" letter-spacing="-3" word-spacing="-9">95 %</text>
+</svg>
+<h1><div>LO MÁS <span>DURO</span></div><div>DE TU CUERPO</div></h1>
+<p>No es el hueso. Es el esmalte: cerca del 95&nbsp;% es mineral. Y cuando termina de formarse ya no tiene células, por eso no se renueva como el hueso.</p>
+<small>Fuente: Lacruz et al., Physiological Reviews, 2017</small>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const O=$('#outer'),D=$('#dej'),lo=O.getTotalLength(),ld=D.getTotalLength();
+const at=(p,l,t)=>p.getPointAtLength(l*t);
+// prismas del esmalte + facetas de cristal
+for(let i=1;i<150;i++){const t=i/150,a=at(D,ld,t),b=at(O,lo,t);mk('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y},$('#rods'))}
+const cuts=[0,.05,.105,.155,.20,.245,.285,.325,.365,.41,.455,.5,.545,.59,.635,.675,.715,.755,.80,.845,.895,.95,1];
+const lerp=(p,q,k)=>({x:p.x+(q.x-p.x)*k,y:p.y+(q.y-p.y)*k}),P=(...v)=>v.map(q=>q.x.toFixed(1)+','+q.y.toFixed(1)).join(' ');
+for(let i=0;i<cuts.length-1;i++){const t=cuts[i],u=cuts[i+1],m=(t+u)/2,a=at(D,ld,t),d=at(D,ld,u),b=at(O,lo,t),c=at(O,lo,u),n=lerp(at(D,ld,m),at(O,lo,m),.5);
+ const f=(pts,fill,o)=>mk('polygon',{points:P(...pts),fill,opacity:o},$('#facets'));
+ const right=t; // luz desde arriba a la izquierda
+ f([a,n,d],'#f0afa6',.16+.30*right*(i%2?1:.55)); f([b,c,n],'#fbf7f3',.95-.35*right);
+ f([a,b,n],i%2?'#fbf7f3':'#f0afa6',i%2?.7:.10+.16*right); f([c,d,n],'#f0afa6',.10+.30*right*(i%2?.6:1));
+ mk('path',{d:`M${P(a)} L${P(n)} L${P(d)} M${P(b)} L${P(n)} L${P(c)}`,fill:'none',stroke:'#fbf7f3','stroke-width':1.4,opacity:.85},$('#facets'))}
+// túbulos dentinarios: del borde de la dentina hacia la pulpa
+const pth=d=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);return e};
+const join=(A,B,n)=>{const la=A.getTotalLength(),lb=B.getTotalLength();for(let i=1;i<n;i++){const p=at(A,la,i/n),q=at(B,lb,i/n),dx=q.x-p.x,dy=q.y-p.y;
+ mk('path',{d:`M${p.x},${p.y} C${p.x+dx*.33-dy*.10},${p.y+dy*.33+dx*.10} ${p.x+dx*.66+dy*.10},${p.y+dy*.66-dx*.10} ${q.x},${q.y}`},$('#tub'))}};
+join(D,pth('M-112,270 C-114,224 -112,180 -98,178 C-86,176 -76,214 -44,224 C-16,232 16,232 42,223 C72,212 80,172 94,173 C110,175 112,222 110,268'),110);
+join(pth('M184,302 C178,372 192,452 176,540 C167,592 152,640 128,652'),pth('M110,268 C109,304 116,350 126,420 C134,486 138,560 131,634'),40);
+join(pth('M-184,302 C-178,374 -188,456 -174,544 C-166,596 -154,646 -128,656'),pth('M-112,270 C-110,306 -116,350 -126,420 C-134,488 -138,562 -131,638'),40);
+join(pth('M128,652 C104,660 92,632 86,592 C76,524 62,440 6,436 C-50,438 -66,524 -80,594 C-88,634 -104,664 -128,656'),pth('M125,634 C119,560 106,480 84,412 C70,372 40,362 4,362 C-34,362 -64,374 -78,414 C-102,482 -116,562 -125,638'),72);
+for(const[x,y,r,o]of[[98,602,29,1],[72,690,12,.85],[538,606,25,1],[572,672,13,.9],[318,632,15,.95],[262,604,8,.7],[578,722,7,.65],[70,800,8,.65]])
+ mk('use',{href:'#st',transform:`translate(${x} ${y}) scale(${r})`,opacity:o},$('#stars'));
+</script></body></html>

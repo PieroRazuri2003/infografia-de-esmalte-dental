@@ -1,0 +1,4 @@
+node_modules/
+# render de prueba de shot.js
+out.png
+.env*
